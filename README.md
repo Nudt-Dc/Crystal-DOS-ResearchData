@@ -1,5 +1,7 @@
 # Crystal-DOS research data
 
+The [MP cluster holdout dataset](jctc_20261215/mp_holdout/README.md) provides the signed errors and summaries for Supporting Information Section S11, Tables S15 and S16.
+
 ## JCTC revision
 
 [Research data and variable definitions](jctc_20261215/README.md) for *Density-of-States Supervision for Predicting Bulk and Shear Moduli from Crystal Structure Alone*. The JCTC analysis uses the new directory together with the five original CSVs below. Download the complete repository.
