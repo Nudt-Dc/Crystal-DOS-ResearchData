@@ -1,0 +1,11 @@
+{
+  "candidate_count": 424,
+  "eligible_count": 82,
+  "global_seal_sha256": "766947e5d2b677b8dc1305d1c187e5b64f42846af907774724c16238dd8cf0c5",
+  "target_seal_sha256": "4e2696207cef7890c379f4e1e97556bb548776a7ceaa2ea4db1975805c6dbca9",
+  "target_status_counts": {
+    "eligible": 82,
+    "missing_fixed_branch": 340,
+    "nonpositive": 2
+  }
+}

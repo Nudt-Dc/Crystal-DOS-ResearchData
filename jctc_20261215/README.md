@@ -1,0 +1,31 @@
+# JCTC research data · 15 December 2026
+
+*Density-of-States Supervision for Predicting Bulk and Shear Moduli from Crystal Structure Alone*
+
+This directory extends the November release in the repository root. Keep both sets of files together. See [Crystal-DOS](https://github.com/Nudt-Dc/Crystal-DOS) for the matching jctc_20261215 analysis scripts. The primary comparison uses the same crystal model with correctly paired DOS (Paired), a structure-only control (Structure) and reassigned training DOS (Shuffled). At prediction time all three use crystal structure alone.
+
+## Frozen membership and model selection
+
+- **membership.csv.gz** has one record per resource, evaluation fold and material ID. MP contains 10,682 materials and AFLOW contains 2,560. Each resource has nine folds. Within a resource, crystal_row and dos_row are zero-based indices. A value of −1 marks missing DOS. The split column takes train, validation or test. Test marks a structural holdout. MC3D is the separate external evaluation. split_rank gives the zero-based order within a split by the stable ordering key and material ID.
+- **label_1, label_5, label_10** are nested training-label indicators for repeat 0. A zero outside training means the material supplies no training label. It says nothing about whether a reference value exists. The shuffle columns give assigned DOS row indices for each seed. Only observed training rows are permuted. e0_fold_checks.csv provides the 54 count checks.
+- **validation_runs.csv** maps run_id to the 486 unique combinations of resource, fold, fraction, seed and variant. Fraction suffixes 001, 005 and 010 denote 1%, 5% and 10%. The K and G means and sample scales are in GPa. config_id links to the exact run settings in the code repository. Hashes identify original source artifacts, some of which are outside the release.
+- **epochs.csv.gz** records the 30 epochs per run. Selection minimizes the mean standardized K and G validation error. The earliest minimum wins. **validation_errors.csv.gz** contains 299,403 material-level validation records keyed by run_id and material_id. The two absolute errors are in GPa. These are repeated evaluations of 1,155 unique MP and 290 unique AFLOW validation materials.
+- **validation_by_budget.csv** reports the mean and sample SD over 27 related runs per combination. Root validation_run_metrics.csv supplies saved scores and physical MAEs. Root paired_target_deltas.csv uses Paired minus Structure. Negative values favor Paired.
+
+## Validation by composition and baseline comparisons
+
+**validation_groups.csv** assigns each validation material to a composition class in priority order. Oxygen-containing materials come first, followed by oxygen-free materials with S, Se or Te, then materials consisting solely of metals and finally all others. Arity counts distinct elements and caps the last bin at four or more. **profiles.csv** contains group sizes and archived target medians. **group_metrics.csv** includes all 272 exploratory contrasts. Average errors for each material over seeds and validation appearances before computing a group mean. The mean budget weights the three budgets equally. Paired resampling draws unique material IDs with replacement. The auxiliary partition summaries weight partitions equally. **potnet_units.csv** gives the 648 matched comparisons for the 48 cells in root potnet_validation_plot_values.csv. The sign here is PotNet minus comparator.
+
+## Electronic probes and computational cost
+
+**probe_membership.csv** lists the 4,904 held-out MP IDs with usable spectra for descriptor evaluation. paired_counts.csv lists the usable counts by split. **per_probe.csv** gives 4,050 descriptor-level fits with selected ridge penalty, training SD and held-out errors. Features h, p, pca64 and z denote the crystal representation, predicted electronic embedding, 64-component projection of h and DOS embedding. D1 is the spectral fraction within 0.5 eV of the Fermi level. D2 and D3 are occupied and unoccupied centroids. D4 is the occupied width and D5 the occupied fraction. The primary score averages D1, D2 and D4 after scaling each MAE by its training SD. The pooled score weights folds by material count. The macro score weights folds equally. descriptor_variances.csv supplies population variances for pooled R². See metrics.csv, scores.csv and contrasts.csv for the expected outputs. agreement_runs.csv and within_paired.csv contain matched and random representation comparisons.
+
+**matched_cpu.csv** and **matched_backward_cpu.csv** cover MP loco_01, 1% labels and seed 20260910 on a single CPU thread (Intel Xeon E5-1603 v3, PyTorch 2.8.0+cpu). The forward timing uses 40 rounds of 64 validation materials. For the 35 training batches, average the two opposite-order timings per batch before summing. These timings cover forward, loss and backward operations and exclude optimizer updates. benchmark.json records model sizes and the forward batch.
+
+## External evaluation
+
+**external_target_status.csv** accounts for all 424 MC3D candidate IDs. The fixed branch yielded 82 eligible records, 340 missing branches and two records with nonpositive moduli. **external_runs.csv** retains 1,944 planned evaluations. Runs 2 and 3 failed in the AFLOW 1% alignment-only and distillation-only arms. Blank metrics are unavailable. external_arms.json supplies plotting summaries. external_provenance.json records the original seal hashes. Root external_all_72_groups.csv distinguishes estimates over successful runs from complete 27-run groups. external_primary_recomputed.csv and root external_primary_6_groups.csv include saved material-bootstrap endpoints. No external interval can be independently regenerated from run means alone.
+
+## Sources and reuse
+
+The source records come from the [Materials Project](https://materialsproject.org) database version 2026.04.13, [AFLOW](https://aflowlib.org) cohort frozen on 17 September 2026, and the [MC3D mechanical extension](https://doi.org/10.24435/materialscloud:3m-0e) PBEsol-v1-mechanical. Obtain original data under each provider's terms. This distribution includes identifiers, derived metadata, error records and summaries. It excludes raw structures, spectra, per-material reference K/G tables and fitted weights. SHA256SUMS.txt lists hashes relative to the repository root.

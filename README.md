@@ -1,5 +1,11 @@
 # Crystal-DOS research data
 
+## JCTC revision
+
+[Research data and variable definitions](jctc_20261215/README.md) for *Density-of-States Supervision for Predicting Bulk and Shear Moduli from Crystal Structure Alone*. The JCTC analysis uses the new directory together with the five original CSVs below. Download the complete repository.
+
+## Original release
+
 Source data for *Electronic-structure Knowledge Transfer for Label-efficient Prediction of Crystal Elasticity*.
 
 Version: 2026-11-04. Core implementation: https://github.com/Nudt-Dc/Crystal-DOS
